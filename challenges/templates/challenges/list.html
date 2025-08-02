@@ -1,0 +1,37 @@
+<!-- challenges/challenges.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Challenges</h1>
+    <div class="row">
+        {% for challenge in challenges %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 animate__animated animate__fadeInUp">
+                <div class="card-body">
+                    <h5 class="card-title">{{ challenge.title }}</h5>
+                    <p class="card-text">{{ challenge.description|truncatechars:100 }}</p>
+                    <p class="text-muted">{{ challenge.points }} points</p>
+                    <a href="{% url 'challenge_detail' challenge.id %}" class="btn btn-primary">
+                        View Challenge <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">
+                        Category: {{ challenge.category }} | 
+                        Difficulty: 
+                        <span class="badge 
+                            {% if challenge.difficulty == 'Easy' %}bg-success
+                            {% elif challenge.difficulty == 'Medium' %}bg-warning
+                            {% else %}bg-danger
+                            {% endif %}">
+                            {{ challenge.difficulty }}
+                        </span>
+                    </small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
